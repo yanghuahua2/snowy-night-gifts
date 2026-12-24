@@ -1,5 +1,5 @@
 /* Snowy Night Gifts: open offline, update by itself */
-const V='snow-4029235e51',F='snow-fonts',SHELL=['./','classic.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const V='snow-2d7a41886a',F='snow-fonts',SHELL=['./','classic.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('snow-')&&x!==V&&x!==F).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
